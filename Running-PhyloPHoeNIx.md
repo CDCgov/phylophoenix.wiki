@@ -18,15 +18,10 @@ The project level output (phx_output is the project folder) of PHoeNIx is struct
  ┣ 📂\<ST>  
  ┃ ┣ 📂\<sample_id>  
  ┃ ┃ ┣ 📜\<sample_id>.bam   
- ┃ ┃ ┣ 📜\<sample_id>\_sorted.bam   
- ┃ ┃ ┣ 📜\<sample_id>\_consolidated.bcf    
- ┃ ┃ ┣ 📜\<sample_id>\_consolidated.bcf.csi      
- ┃ ┃ ┣ 📜\<sample_id>\_filtered\_density.txt       
- ┃ ┃ ┣ 📜\<sample_id>\_freebayes\_filtered.bcf    
- ┃ ┃ ┣ 📜\<sample_id>\_freebayes\_filtered.bcf.csi       
+ ┃ ┃ ┣ 📜\<sample_id>\_sorted.bam      
+ ┃ ┃ ┣ 📜\<sample_id>\_filtered\_density.txt            
  ┃ ┃ ┣ 📜\<sample_id>\_freebayes\_filtered.vcf.gz     
- ┃ ┃ ┣ 📜\<sample_id>\_freebayes.vcf    
- ┃ ┃ ┣ 📜\<sample_id>\_mpileup.bcf        
+ ┃ ┃ ┣ 📜\<sample_id>\_freebayes.vcf            
  ┃ ┃ ┗ 📜\<sample_id>\_mpileup.vcf.gz  
  ┃ ┣ 📜\<ST>\_centroid\_info.txt   
  ┃ ┣ 📜\<ST>\_cleaned\_metadata.tsv   
@@ -34,8 +29,6 @@ The project level output (phx_output is the project folder) of PHoeNIx is struct
  ┃ ┣ 📜\<ST>\_snvAlignment.phy  
  ┃ ┣ 📜\<ST>\_snvMatrix.tsv  
  ┃ ┣ 📜\<ST>\_vcf2core.tsv  
- ┃ ┣ 📜bam\_line.txt  
- ┃ ┣ 📜consolidation_line.txt  
  ┃ ┣ 📜filtered_density_all.txt    
  ┃ ┣ 📜filterStats.txt   
  ┃ ┣ 📜mappingQuality.txt   
