@@ -1,3 +1,12 @@
+# Input Parameters
+
+The following are the possible parameters you can pass to PhyloPHoeNIx. You can get this screen by running:
+
+```console
+nextflow run cdcgov/phylophoenix -r v1.0.0 --help
+```
+
+![image](https://github.com/user-attachments/assets/a78231a1-c5cb-4bc8-8241-3a63831c428a)
 
 # Outputs
 
@@ -6,40 +15,40 @@
 The project level output (phx_output is the project folder) of PHoeNIx is structured like the following: 
 
 📦phylophoenix_output  
- ┣ 📂<ST>  
- ┃ ┣ 📂<sample_id>  
- ┃ ┃ ┣ 📜<sample_id>.bam   
- ┃ ┃ ┣ 📜<sample_id>_sorted.bam   
- ┃ ┃ ┣ 📜<sample_id>_consolidated.bcf    
- ┃ ┃ ┣ 📜<sample_id>_consolidated.bcf.csi      
- ┃ ┃ ┣ 📜<sample_id>_filtered_density.txt       
- ┃ ┃ ┣ 📜<sample_id>_freebayes_filtered.bcf    
- ┃ ┃ ┣ 📜<sample_id>_freebayes_filtered.bcf.csi       
- ┃ ┃ ┣ 📜<sample_id>_freebayes_filtered.vcf.gz     
- ┃ ┃ ┣ 📜<sample_id>_freebayes.vcf    
- ┃ ┃ ┣ 📜<sample_id>_mpileup.bcf      
- ┃ ┃ ┗ 📜<sample_id>_mpileup.vcf.gz 
- ┃ ┣ 📜<ST>_centroid_info.txt 
- ┃ ┣ 📜<ST>_cleaned_metadata.tsv  
- ┃ ┣ 📜<ST>_phylogeneticTree.newick  
- ┃ ┣ 📜<ST>_snvAlignment.phy  
- ┃ ┣ 📜<ST>_snvMatrix.tsv  
- ┃ ┣ 📜<ST>_vcf2core.tsv  
- ┃ ┣ 📜bam_line.txt  
- ┃ ┣ 📜consolidation_line.txt
- ┃ ┣ 📜filtered_density_all.txt  
+ ┣ 📂\<ST>  
+ ┃ ┣ 📂\<sample_id>  
+ ┃ ┃ ┣ 📜\<sample_id>.bam   
+ ┃ ┃ ┣ 📜\<sample_id>\_sorted.bam   
+ ┃ ┃ ┣ 📜\<sample_id>\_consolidated.bcf    
+ ┃ ┃ ┣ 📜\<sample_id>\_consolidated.bcf.csi      
+ ┃ ┃ ┣ 📜\<sample_id>\_filtered\_density.txt       
+ ┃ ┃ ┣ 📜\<sample_id>\_freebayes\_filtered.bcf    
+ ┃ ┃ ┣ 📜\<sample_id>\_freebayes\_filtered.bcf.csi       
+ ┃ ┃ ┣ 📜\<sample_id>\_freebayes\_filtered.vcf.gz     
+ ┃ ┃ ┣ 📜\<sample_id>\_freebayes.vcf    
+ ┃ ┃ ┣ 📜\<sample_id>\_mpileup.bcf        
+ ┃ ┃ ┗ 📜\<sample_id>\_mpileup.vcf.gz  
+ ┃ ┣ 📜\<ST>\_centroid\_info.txt   
+ ┃ ┣ 📜\<ST>\_cleaned\_metadata.tsv   
+ ┃ ┣ 📜\<ST>\_phylogeneticTree.newick  
+ ┃ ┣ 📜\<ST>\_snvAlignment.phy  
+ ┃ ┣ 📜\<ST>\_snvMatrix.tsv  
+ ┃ ┣ 📜\<ST>\_vcf2core.tsv  
+ ┃ ┣ 📜bam\_line.txt  
+ ┃ ┣ 📜consolidation_line.txt  
+ ┃ ┣ 📜filtered_density_all.txt    
  ┃ ┣ 📜filterStats.txt   
  ┃ ┣ 📜mappingQuality.txt   
  ┃ ┣ 📜new_invalid_positions.bed  
  ┃ ┗ 📜phylogeneticTreeStats.txt  
  ┣ 📂ST_SampleSheets  
- ┃ ┗ <ST>_samplesheet.csv  
+ ┃ ┗ \<ST>\_samplesheet.csv  
  ┣ 📂pipeline_info  
  ┃ ┣ 📜execution_report_<date>.html  
  ┃ ┣ 📜execution_timeline_<date>.html     
  ┃ ┣ 📜execution_trace_<date>.txt   
  ┃ ┣ 📜pipeline_dag_<date>.html   
- ┃ ┣ 📜samplesheet.valid.csv
+ ┃ ┣ 📜samplesheet.valid.csv  
  ┃ ┗ 📜software_versions.yml    
  ┣ 📜Directory_samplesheet.csv   
  ┣ 📜SNVPhyl_GRiPHin_Summary.xlsx  
@@ -49,14 +58,10 @@ The project level output (phx_output is the project folder) of PHoeNIx is struct
 
 The following are an explanation of the files that are output:
  
-* [SNVPhyl](#SNVPhyl Programs) - Output of FastANI and Mash dist
-  * [AMRFinder](#AMRFinder) - Output of FastANI and Mash dist
+* [SNVPhyl](#SNVPhyl) - Output of FastANI and Mash dist
   * [assembly](#assembly) - Assembly output from SPADes and filtering/header renaming steps. 
 * <ST> - this contains all the files produced for this Sequence type
   * [gamma_ar](#gamma) - Output of GAMMA hits from curated AR database
-  * [gamma_hv](#gamma) - Output of GAMMA hits from hypervirulence gene database
-  * [gamma_pf](#gamma) - Output of GAMMA-S hits from plasmid finder database
-* [mlst](#mlst) - Output of MLST scans for assembly files against traditional PubMLST typing schemes
 * [qc_stats](#qc_stats) - Output of fastqc on trimmed reads, BBDUK log (remove adapters and PhiX reads) and Fastp summary file `_trimmed_read_counts.txt`
 * [Sample Specific Files](#sample-specific-files) - Files that summarize the results for a sample 
 * [Run Specific Files](#run-specific-files) - Files that summarizes output *A good first place to start*
@@ -99,216 +104,6 @@ The following are an explanation of the files that are output:
 
 FastP is a tool designed to provide fast all-in-one preprocessing for FastQ files. This tool is developed in C++ with multithreading supported to afford high performance. For further reading and documentation see the [Fastp documentation](https://github.com/OpenGene/fastp#input-and-output).
 
-### GAMMA
-
-<details markdown="1">
-<summary>Output files</summary>
-
-* `gamma_ar/`
-    * `*_ResGANNCBI_ResGANNCBI_[date]_srst2.gamma`: Output of GAMMA that are the best matches from the [curated AR gene database](https://github.com/CDCgov/phoenix/wiki/Pipeline-Overview#analysis-of-assembled-scaffolds--500bps).
-    * `*_ResGANNCBI_ResGANNCBI_[date]_srst2.psl`: blat output in psl format
-* `gamma_hv/`
-    * `*_HyperVirulence_ResGANNCBI_[date].gamma`: Output of GAMMA that are the best matches from the [hypervirulence database](https://github.com/CDCgov/phoenix/wiki/Pipeline-Overview#analysis-of-assembled-scaffolds--500bps).
-    * `*_HyperVirulence_ResGANNCBI_[date].psl`: blat output in psl format
-* `gamma_pf/`
-    * `*_PF-Replicons_ResGANNCBI_[date].gamma`: Output of GAMMA-S that are the best matches from the [plasmid finder database](https://github.com/CDCgov/phoenix/wiki/Pipeline-Overview#analysis-of-assembled-scaffolds--500bps) without translating them. 
-    * `*_PF-Replicons_ResGANNCBI_[date].psl`: blat output in psl format
-
-</details>
-
-GAMMA (Gene Allele Mutation Microbial Assessment) is a command line tool that finds gene matches in microbial genomic data using protein coding (rather than nucleotide) identity, and then translates and annotates the match by providing the type (i.e., mutant, truncation, etc.) and a translated description (i.e., Y190S mutant, truncation at residue 110, etc.). Because microbial gene families often have multiple alleles and existing databases are rarely exhaustive, GAMMA is helpful in both identifying and explaining how unique alleles differ from their closest known matches. GAMMA-S (Gene Allele Mutation Microbial Assessment-Sequence) finds best matches from a gene database without translating them--so it will find the best match by nucleotides, rather by the translated protein sequence. For further reading and documentation see the [GAMMA's github](https://github.com/rastanton/GAMMA).
-
-### Kraken2
-
-<details markdown="1">
-<summary>Output files</summary>
-
-* `kraken2_asmbld/`
-    * `krona/`
-      * `*_asmbld.html`: Interactive hierarchical chart of kraken2's taxa calls on the assembly that can be viewed with any modern web browser.
-      * `*_asmbld.krona`: Krona file used to make the `*_asmbld.html` file.
-    * `*.asmbld_summary.txt`: The kraken2 best hit for the scaffolds. 
-    * `*.classified.fasta.gz`: The sequences that were able to be classified by kraken2. 
-    * `*.kraken2_asmbld.classifiedreads.txt`: [Standard Kraken2 output](https://github.com/DerrickWood/kraken2/wiki/Manual#standard-kraken-output-format) on assembly scaffolds.
-    * `*.kraken2_asmbld.report.txt`: [Kraken2 report](https://github.com/DerrickWood/kraken2/wiki/Manual#sample-report-output-format) for assembly scaffolds.
-    * `*.mpa`: Converted Kraken report style output to a mpa (MetaPhlAn)-style TEXT file. Used downstream to collect final stats. 
-    * `*.unclassified.fasta.gz`: The sequences that were unable to be classified by kraken2. 
-* `kraken2_asmbld_weighted/`
-    * `krona/`
-      * `*_wtasmbld.html`: Interactive hierarchical chart of kraken2's taxa calls on the weighted assembly that can be viewed with any modern web browser.
-      * `*_wtasmbld.krona`: Krona file used to make the `*_wtasmbld.html` file.
-    * `*.kraken2_wtasmbld.report.txt`: [Kraken2 report](https://github.com/DerrickWood/kraken2/wiki/Manual#sample-report-output-format) for weighted assembly.
-    * `*.wtasmbld_summary.txt`: The kraken2 best hit for the weighted assembly. 
-* `kraken2_trimd/`
-    * `krona/`
-      * `*_trimd.html`: Interactive hierarchical chart of kraken2's taxa calls on the trimmed reads that can be viewed with any modern web browser.
-      * `*_trimd.krona`: Krona file used to make the `*_trimd.html` file.
-    * `*.classified_1.fasta.gz`: The forward reads that were able to be classified by kraken2. 
-    * `*.classified_2.fasta.gz`: The reverse reads that were able to be classified by kraken2. 
-    * `*.kraken2_trimd.classifiedreads.txt`: [Standard Kraken2 output](https://github.com/DerrickWood/kraken2/wiki/Manual#standard-kraken-output-format) on trimmed reads.
-    * `*.kraken2_trimd.report.txt`: [Kraken2 report](https://github.com/DerrickWood/kraken2/wiki/Manual#sample-report-output-format) for trimmed reads.
-    * `*.mpa`: Converted Kraken report style output to a mpa (MetaPhlAn)-style TEXT file. Used downstream to collect final stats. 
-    * `*.trimd_summary.txt`: The kraken2 best hit for the trimmed reads. 
-    * `*.unclassified_1.fasta.gz`: The forward reads that were unable to be classified by kraken2. 
-    * `*.unclassified_2.fasta.gz`: The reverse reads that were unable to be classified by kraken2. 
-
-</details>
-
-Kraken2 is a taxonomic classification system using exact k-mer matches to achieve high accuracy and fast classification speeds. This classifier matches each k-mer within a query sequence to the lowest common ancestor (LCA) of all genomes containing the given k-mer. For further reading and documentation see the [Kraken2's github](https://github.com/DerrickWood/kraken2/wiki). Krona allows hierarchical data to be explored with zooming, multi-layered pie charts. The resulting interactive charts are self-contained and can be viewed with any modern web browser. For further reading and documentation see the [Krona's github](https://github.com/marbl/Krona/wiki).
-
-### MLST
-
-<details markdown="1">
-<summary>Output files</summary>
-
-* `mlst/`
-    * All files will contain all schemes relevant to the identified taxonomy (e.g., Acinetobacter baumannii and Escherichia coli will have 2 schemes each)
-    * `*.tsv`: Output of MLST that contains the filename, matching PubMLST scheme name, ST (sequence type), and allele IDs. 
-      * This output has the following allele markers:  
-        - '~' : full length novel allele  
-        - '?' : partial match (>min_cov & > min_ID). Default min_cov = 10, Default min_ID=95%  
-        - '-' : Allele is missing  
-
-Example output of a novel allele:
-```
-source_file  Database  ST  locus_1 locus_2 locus_3 locus_4 locus_5 locus_6 locus_7 locus_8 lous_9  locus_10
-sample_A.filtered.scaffolds.fa   koxytoca        -       gapA(16)        infB(~28)       mdh(63) pgi(~37)        phoE(~7)        rpoB(20)        tonB(40?)
-```
-
-Example output of a partial allele match:
-```
-source_file  Database  ST  locus_1 locus_2 locus_3 locus_4 locus_5 locus_6 locus_7 locus_8 lous_9  locus_10
-sample_B.filtered.scaffolds.fa   klebsiella      -     gapA(3) infB(3?) mdh(1)  pgi(1)  phoE(1) rpoB(1) tonB(79)
-```
-
-Example output of missing allele:
-```
-source_file  Database  ST  locus_1 locus_2 locus_3 locus_4 locus_5 locus_6 locus_7 locus_8 lous_9  locus_10
-sample_C.filtered.scaffolds.fa   klebsiella      -     gapA(3) infB(3) mdh(-)  pgi(1)  phoE(1) rpoB(1) tonB(79)
-```
-
-   * `*_srst2.mlst`: Output of srst2 MLST that contains Sample, database, ST, mismatches, uncertainty, depth, maxMAF as well as all loci for the sample/database.  
-     - This output has the following allele markers:  
-        - '*' : Full length match with 1+ SNP (Novel)
-        - '?' : edge depth is below N or average depth is below X (Default edge_depth = 2, Default average_depth = 5) 
-        - '-' : No allele assigned, usually because no alleles achieved >90% coverage
-
-Example of novel allele:
-```
-Sample  database        ST      mismatches      uncertainty     depth   maxMAF  locus_1 locus_2 locus_3 locus_4 locus_5 locus_6 locus_7 locus_8 locus_9 locus_10
-sample_D Klebsiella_pneumoniae   NF*     phoE_594/1snp   -       28.0804285714   0.25    gapA(3) infB(3) mdh(88) pgi(1)  phoE(594*)      rpoB(1) tonB(79)
-```
-
-Example output of low edge depth allele:
-```
-Sample  database        ST      mismatches      uncertainty     depth   maxMAF  locus_1 locus_2 locus_3 locus_4 locus_5 locus_6 locus_7 locus_8 locus_9 locus_10
-sample_E Klebsiella_pneumoniae   NF*?    gapA_178/31holes;mdh_88/19holes;pgi_1/1snp;phoE_594/2snp7holes;tonB_79/24holes  gapA_178/edge0.0;infB_3/edge1.0;mdh_88/edge0.0;pgi_1/edge1.0;phoE_594/edge1.0;tonB_79/edge0.0   4.65714285714   0.5 gapA(178*?)      infB(3?)        mdh(88*?)       pgi(1*?)        phoE(594*?)     rpoB(1) tonB(79*?)
-```
-
-Example output of missing allele:
-```
-Sample  database        ST      mismatches      uncertainty     depth   maxMAF  locus_1 locus_2 locus_3 locus_4 locus_5 locus_6 locus_7 locus_8 locus_9 locus_10
-sample_F Escherichia_coli#1      10      0       -       32.0842857143   0.0666666666667 adk(10) fumC(11)        gyrB(4) icd(8)  mdh(8)  purA(8) recA(2)
-sample_F Escherichia_coli#2      NF       0       -       24.11425        0.1     dinB(8) icdA(-) pabB(7) polB(3) putP(7) trpA(1) trpB(4) uidA(2)
-```
-
-   * `*_combined.tsv`: Combines output of MLST and srst2 MLST results, if available, and also simplifies reasoning if a type is not able to be assigned.
-What the above isolates look like in _combined.tsv form.  
-
-Examples of what above entries look like when passed through clean up script:
-```
-Sample  Source  Pulled on       Database        ST      locus_1 locus_2 locus_3 locus_4 locus_5 locus_6 locus_7 locus_8 locus_9 locus_10
-sample_A standard/srst2  2023-01-17      koxytoca     Novel_allele      gapA(16) infB(~28) mdh(63) pgi(~37) phoE(~7) rpoB(20) tonB(40?)
-```
-
-```
-Sample  Source  Pulled on       Database        ST      locus_1 locus_2 locus_3 locus_4 locus_5 locus_6 locus_7 locus_8 locus_9 locus_10
-sample_B standard/srst2  2023-01-17      klebsiella     Novel_allele     gapA(3) infB(3?) mdh(1)  pgi(1)  phoE(1) rpoB(1) tonB(79)
-```
-
-```
-Sample  Source  Pulled on       Database        ST      locus_1 locus_2 locus_3 locus_4 locus_5 locus_6 locus_7 locus_8 locus_9 locus_10
-sample_C standard/srst2  2023-01-17      klebsiella     Novel_allele     gapA(3) infB(3) mdh(-)  pgi(1)  phoE(1) rpoB(1) tonB(79)
-```
-
-```
-Sample  Source  Pulled on       Database        ST      locus_1 locus_2 locus_3 locus_4 locus_5 locus_6 locus_7 locus_8 locus_9 locus_10
-sample_D srst2   2023-01-17      klebsiella      Novel_allele    gapA(3) infB(3) mdh(88) pgi(1)  phoE(594*)      rpoB(1) tonB(79)
-sample_D standard        2023-01-17      klebsiella      258     gapA(3) infB(3) mdh(1)  pgi(1)  phoE(1) rpoB(1) tonB(79)
-```
-
-```
-Sample  Source  Pulled on       Database        ST      locus_1 locus_2 locus_3 locus_4 locus_5 locus_6 locus_7 locus_8 locus_9 locus_10
-sample_E srst2   2023-01-17      klebsiella      Novel_allele    gapA(178*?)     infB(3?)        mdh(88*?)       pgi(1*?)        phoE(594*?)     rpoB(1) tonB(79*?)
-sample_E standard        2023-01-17      klebsiella      258     gapA(3) infB(3) mdh(1)  pgi(1)  phoE(1) rpoB(1) tonB(79)
-```
-
-```
-Sample  Source  Pulled on       Database        ST      locus_1 locus_2 locus_3 locus_4 locus_5 locus_6 locus_7 locus_8 locus_9 locus_10
-sample_F standard/srst2  2023-01-17      ecoli_2(Pasteur)        Novel_allele       dinB(8) icdA(-) pabB(7) polB(3) putP(7) trpA(1) trpB(4) uidA(2)
-sample_F standard/srst2  2023-01-17      ecoli(Achtman)  10      adk(10) fumC(11)        gyrB(4) icd(8)  mdh(8)  purA(8) recA(2)
-```
-
-```diff
-- If both assembly (MLST) and read mlst (SRST2 MLST) are run and they don't agree, but they are still hitting to the same database, they will be placed on separate lines. If they do agree the source column (#2) will indicate it is a match.
-```
-
-</details>
-
-[MLST](https://github.com/tseemann/mlst) scans assembly files against traditional PubMLST typing schemes.
-[srst2_MLST](https://github.com/katholt/srst2) scans read files against traditional PubMLST typing schemes. 
-
-### QC_Stats
-
-<details markdown="1">
-<summary>Output files</summary>
-
-* `qc_stats/`
-    * `*_fastqc.html`: FastQC report containing quality metrics.
-    * `*_fastqc.zip`: Zip archive containing the FastQC report, tab-delimited data file and plot images.
-    * `*.bbduk.log`: log file for the bbduk run.
-    * `*_trimmed_read_counts.txt`: Parsed `*.fastp.json` on trimmed reads and single reads with custom stat calculations. 
-
-</details>
-
-[FastQC](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/) gives general quality metrics about your sequenced reads. It provides information about the quality score distribution across your reads, per base sequence content (%A/T/G/C), adapter contamination and overrepresented sequences. For further reading and documentation see the [FastQC help pages](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/Help/).
-
-BBDUK was developed to combine most common data-quality-related trimming, filtering, and masking operations into a single high-performance tool. For further reading and documentation see [BBDUK's Manual](https://jgi.doe.gov/data-and-tools/software-tools/bbtools/bb-tools-user-guide/bbduk-guide/).
-
-### QUAST
-
-<details markdown="1">
-<summary>Output files</summary>
-
-* `quast/`
-    * `*_report.tsv`: tab-separated version of the summary, suitable for spreadsheets.
-
-</details>
-
-[QUAST](http://quast.sourceforge.net/quast.html) QUAST evaluates genome assemblies. For further reading and documentation see [QUAST's Manual](http://quast.sourceforge.net/docs/manual.html#sec3).
-
-### Raw Stats
-
-<details markdown="1">
-<summary>Output files</summary>
-
-* `raw_stats/`
-     * `*_raw_read_counts.txt`: Parsed `*.fastp.json` on raw reads and custom stat calculations.
-     * `*_FAIry_synopsis.txt`: FAIry stands for "FASTQ file Assessment of Integrity". This report will describe if the raw fastq files are corrupted and if there is a difference in the number of reads in R1 and R2.
-
-</details>
-
-### srst2 - only run with `-entry CDC_PHOENIX`
-
-<details markdown="1">
-<summary>Output files</summary>
-
-* `srst2/`
-    * `*._fullgenes__[date]__results.txt`: STs will be printed in tab-delim format to a file called [outputprefix]__mlst__[db]__results.txt, output is explained further [here](https://github.com/katholt/srst2#mlst-results). 
-
-</details>
-
-SRST2 Short Read Sequence Typing for Bacterial Pathogens. For further reading and documentation see [SRST2's GitHub](https://github.com/katholt/srst2).
 
 ### Serotype Specific Files
 
@@ -319,7 +114,7 @@ SRST2 Short Read Sequence Typing for Bacterial Pathogens. For further reading an
 * `*_phylogeneticTree.newick`: 
 * `*_snvAlignment.phy`: 
 * `*_snvMatrix.tsv`: 
-* `*_snvvcf2core.tsv`: 
+* `*_vcf2core.tsv`: 
 * `bam_line.txt`: 
 * `consolidation_line.txt`: 
 * `filtered_density_all.txt`:  
