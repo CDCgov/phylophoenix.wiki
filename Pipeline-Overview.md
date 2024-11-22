@@ -1,6 +1,11 @@
 # Pipeline Summary:
 
-<img src="https://github.com/user-attachments/assets/a423678e-2d79-425a-ad5c-97992da184e9" width="800">
+## Workflow Diagram
+
+| PhyloPHoeNIx  | SNVPhyl |
+| ------- | ------- |
+| ![Image 1](https://github.com/user-attachments/assets/a423678e-2d79-425a-ad5c-97992da184e9) | ![Image 2](https://github.com/user-attachments/assets/1c27c8dd-66b0-42cb-9e5f-f45f30305a81) |
+
 
 -------------------------------------------------------------------------------------------------------------------------------------------------------
 
