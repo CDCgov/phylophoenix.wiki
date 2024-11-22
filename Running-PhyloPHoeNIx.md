@@ -132,6 +132,54 @@ For full documentation of SNVPhyl produced files see [SNVPhyl documentation](htt
 
 </details>
 
+#### Sample Specific Files
+
+<details markdown="1">
+<summary>Output files</summary>
+
+* `<sample_id>.bam` (SMALT File):    
+* `<sample_id>_sorted.bam` (SAMTools File):       
+* `<sample_id>_filtered_density.txt`:             
+* `<sample_id>_freebayes_filtered.vcf.gz` (Freebayes File): A compressed Variant Call Format (VCF) file that has been filtered to remove insertions/deletions and split complex variant calls.      
+* `<sample_id>_freebayes.vcf` (Freebayes File): This [Variant Call Format (VCF) file](https://samtools.github.io/hts-specs/VCFv4.2.pdf) is a text format that follows the specification for this file type. In case you aren't familiar with VCF files, it usually has several header lines before the actual data; the header lines start with ##. Variants are represented in the rows, and each sample has a column with the status of a given variant. For example:  
+
+```console
+##format=VCFv4.0
+##fileDate=20090805
+##source=myImputationProgramV3.1
+##reference=1000GenomesPilot-NCBI36
+##phasing=partial
+#CHROM  POS     ID        REF   ALT    QUAL  FILTER  INFO                                 FORMAT       NA00001         NA00002         
+20      14370   rs6054257 G     A      29    0       NS=55;DP=255;AF=0.768;DB;H2          GT:GQ:DP:HQ  0|0:48:1:51,51  1|0:48:8:51,51  
+20      13330   .         T     A      3     q10     NS=55;DP=202;AF=0.024                GT:GQ:DP:HQ  0|0:49:3:58,50  0|1:3:5:65,3    
+20      1110696 rs6040355 A     G,T    67    0       NS=55;DP=276;AF=0.421,0.579;AA=T;DB  GT:GQ:DP:HQ  1|2:21:6:23,27  2|1:2:0:18,2    
+20      10237   .         T     .      47    0       NS=57;DP=257;AA=T                    GT:GQ:DP:HQ  0|0:54:7:56,60  0|0:48:4:51,51  
+20      123456  microsat1 G     D4,IGA 50    0       NS=55;DP=250;AA=G                    GT:GQ:DP     0/1:35:4        0/2:17:2         
+```  
+
+Often the header lines will have some explanation about the various columns in the VCF, including the confusing looking INFO column. For more explanation of the INFO column see [page 5 #8 in the VCF format documentation](https://samtools.github.io/hts-specs/VCFv4.2.pdf).  
+              
+* `<sample_id>_mpileup.vcf.gz` (Bcftools File):     
+
+
+##### **SMALT** 
+
+[SMALT](https://www.sanger.ac.uk/tool/smalt/) aligns DNA sequencing reads with a reference genome. SMALT employs a hash index of short words of up to 20 nucleotides sampled at equidistant steps along the reference genome. For each sequencing read, potentially matching segments in the reference genome are identified from seed matches in the index and subsequently aligned with the read using dynamic programming.
+
+##### **SAMTools and BCFtools**
+
+BCFtools is a set of utilities that manipulate variant calls in the Variant Call Format (VCF) and its binary counterpart BCF. SAMtools and BCFtools are run independently of FreeBayes and are used to confirm the FreeBayes variant calls and generate base calls for non-variant positions.
+For more details see [SAMTools](https://www.htslib.org/)
+
+##### **Freebayes**
+
+In PhyloPHoeNIx is run in FreeBayes is run using the haploid variant calling mode. [Freebayes](http://arxiv.org/abs/1207.3907) is a [Bayesian](http://en.wikipedia.org/wiki/Bayesian_inference) genetic variant detector designed to find small polymorphisms, specifically SNPs (single-nucleotide polymorphisms), indels (insertions and deletions), MNPs (multi-nucleotide polymorphisms), and complex events (composite insertion and substitution events) smaller than the length of a short-read sequencing alignment.
+
+Freebayes is haplotype-based, in the sense that it calls variants based on the literal sequences of reads aligned to a particular target, not their precise alignment. This model is a straightforward generalization of previous ones (e.g. PolyBayes, samtools, GATK) which detect or report variants based on alignments. This method avoids one of the core problems with alignment-based variant detection--- that identical sequences may have multiple possible alignments. Find out more in [Freebayes' Docs](https://hbctraining.github.io/In-depth-NGS-Data-Analysis-Course/sessionVI/lessons/02_variant-calling.html). 
+
+
+</details>
+
 ### Run Specific Files
 
 <details markdown="1">
