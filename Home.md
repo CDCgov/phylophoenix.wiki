@@ -27,3 +27,5 @@ Credits:
 * Nick Vlachos [@nvlachos](https://github.com/nvlachos)
 * Thao Masters [@masters-thao](https://github.com/masters-thao)
 * Alyssa Kent [@Alyssa-Kent](https://github.com/Alyssa-Kent)
+
+At the heart of this pipeline is a program called [SNVPhyl](https://snvphyl.readthedocs.io/en/latest/) written by Aaron Petkau (@apetkau). There are stand-alone versions of SNVPhyl written in [Nextflow](https://github.com/phac-nml/snvphylnfc) and [WDL](https://github.com/Kincekara/SNVPhyl_Terra). 
