@@ -48,8 +48,7 @@ Note that this command clones (downloads) the repo to `~/.nextflow/assets/cdcgov
    * Use `curl` or `wget` for install see the [Nextflow Documentation](https://www.nextflow.io/docs/latest/getstarted.html)  
 
    * A good way to install Nextflow is with conda or [mamba](https://anaconda.org/conda-forge/mamba). Mamba is much faster so we would recommend that. 
-   This will require installation of Anaconda first. A short tutorial on Anaconda and its set up can be found [here] 
-   (https://jvhagey.github.io/Tutorials/mydoc_Installation.html).  
+   This will require installation of Anaconda first. A short tutorial on Anaconda and its set up can be found [here](https://jvhagey.github.io/Tutorials/mydoc_Installation.html).  
 
      If you need mamba installed and you already have anaconda on your system run:
 
@@ -97,7 +96,7 @@ Install [`Docker`](https://docs.docker.com/engine/installation/) or [`Singularit
 
 To run PhyloPHoeNIx there are two options the difference being where you want it installed:  
 
-1. Install the latest version via cloning PHoeNIx github repo into a folder of your choosing:
+1. Install the latest version via cloning PhyloPHoeNIx github repo into a folder of your choosing:
 
    ```console
    cd $PATH_TO_INSTALL
@@ -107,22 +106,22 @@ To run PhyloPHoeNIx there are two options the difference being where you want it
    If you want to run a particular version then you can download that using the `-b` argument like this:
 
    ```console
-   git clone -b v1.0.0 https://github.com/CDCgov/phoenix 
+   git clone -b v1.0.0 https://github.com/CDCgov/phylophoenix 
    ```
 
    Then you can run it (make sure you activate your conda environment first, if that is how nextflow is installed!):
 
    ```console
-   nextflow run $PATH_TO_INSTALL/phoenix/main.nf -entry PHOENIX -profile <singularity/docker/custom> --input <path_to_samplesheet.csv> --kraken2db $PATH_TO_DB
+   nextflow run $PATH_TO_INSTALL/phylophoenix/main.nf -profile <singularity/docker/custom> --input <path_to_samplesheet.csv>
    ```
 
-2. Alternatively, PHoeNIx run directly (will download to `~/.nextflow/assests/cdcgov/phoenix`):
+2. Alternatively, PhyloPHoeNIx run directly (will download to `~/.nextflow/assests/cdcgov/phylophoenix`):
 
    ```console
-   nextflow run cdcgov/phoenix -r v1.0.0 -entry PHOENIX -profile <singularity/docker/custom> --input <path_to_samplesheet.csv> --kraken2db $PATH_TO_DB
+   nextflow run cdcgov/phylophoenix -r v1.0.0 -profile <singularity/docker/custom> --input <path_to_samplesheet.csv>
    ```  
 
-   Running PHoeNIx this way means it will just pull the version specified with `-r` on github to run and it will be installed into `~/.nextflow/assets/cdcgov/phoenix`.
+   Running PhyloPHoeNIx this way means it will just pull the version specified with `-r` on github to run and it will be installed into `~/.nextflow/assets/cdcgov/phylophoenix`.
 
 ## Testing Install
 
