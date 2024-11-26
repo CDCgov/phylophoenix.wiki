@@ -29,7 +29,8 @@ A new popup window will appear and you need to select "One Column:Formatted Valu
 
 By default Microreact colors the isolates in all windows by the first column in the metadata file which should be "FastANI_Organism" or "" as this is information added by PhyloPHoeNIx. To change this, start by clicking the white "eye" icon on the top right of the Microreact window. A drop down menu will appear and once you click on "Colour Column" you will see the choice of all columns in your metadata column to pick from that will color your isolates by.  
 
-![image](https://github.com/user-attachments/assets/bb184bd8-07ac-4881-8385-c864eb192e8f)
+![image](https://github.com/user-attachments/assets/e930c6b4-798d-4b38-b9fe-0c66847e7527)
+
 
 
  
