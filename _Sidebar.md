@@ -4,4 +4,11 @@
     * [All The Details](https://github.com/CDCgov/phylophoenix/wiki/Dependencies-and-Install#all-the-details)  
     * [Run PhyloPHoeNIx](https://github.com/CDCgov/phylophoenix/wiki/Dependencies-and-Install#run-phylophoenix)   
     * [Testing Install](https://github.com/CDCgov/phylophoenix/wiki/Dependencies-and-Install#testing-install)    
+  * [Pipeline Overview](https://github.com/CDCgov/phylophoenix/wiki/Pipeline-Overview) 
+    * [Pipeline Summary](https://github.com/CDCgov/phylophoenix/wiki/Pipeline-Overview#pipeline-summary)    
+  * [Running PhyloPHoeNIx](https://github.com/CDCgov/phylophoenix/wiki/Running-PhyloPHoeNIx) 
+    * [Inputs](https://github.com/cdcent/phylophoenix/wiki/Running-PhyloPHoeNIx#input-parameters)
+      * [Metadata Sheet](https://github.com/cdcent/phylophoenix/wiki/Running-PhyloPHoeNIx#metadata-sheet)
+    * [Outputs](https://github.com/cdcent/phylophoenix/wiki/Running-PhyloPHoeNIx#outputs)
+  * [Visualizing PhyloPHoeNIx Output](https://github.com/CDCgov/phylophoenix/wiki/Visualizing-PhyloPHoeNIx-Output)  
 
