@@ -28,4 +28,7 @@ Credits:
 * Thao Masters [@masters-thao](https://github.com/masters-thao)
 * Alyssa Kent [@Alyssa-Kent](https://github.com/Alyssa-Kent)
 
-At the heart of this pipeline is a program called [SNVPhyl](https://snvphyl.readthedocs.io/en/latest/) written by Aaron Petkau (@apetkau). There are stand-alone versions of SNVPhyl written in [Nextflow](https://github.com/phac-nml/snvphylnfc) and [WDL](https://github.com/Kincekara/SNVPhyl_Terra). 
+At the heart of this pipeline is a program called [SNVPhyl](https://snvphyl.readthedocs.io/en/latest/) written by Aaron Petkau (@apetkau). There are stand-alone versions of SNVPhyl written for [Nextflow](https://github.com/phac-nml/snvphylnfc), [Galaxy](https://github.com/phac-nml/snvphyl-galaxy/), and [WDL](https://github.com/Kincekara/SNVPhyl_Terra). For documentation on SNVPhyl see the following links.
+
+- [SNVPhyl Paper](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5628696/)
+- [SNVPhyl Documenation](https://phac-nml.github.io/irida-documentation/administrator/galaxy/pipelines/phylogenomics/)
