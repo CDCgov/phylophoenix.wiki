@@ -50,7 +50,7 @@ Currently, PhyloPHoeNIx is set up so its output can be easily imported into Micr
 | `state`         | State of sample origin this will be used to get latitude and longitude for mapping in Microreact (optional).            |
 | `county`        | County of sample origin this will be used to get latitude and longitude for mapping in Microreact (optional).            |
 | `city`          | City of sample origin this will be used to get latitude and longitude for mapping in Microreact (optional).            |
-| `anything_else` | You can have any nu.            |
+| `anything_else` | You can have any number of columns named whatever you want. These column values can be used to color isolates during visualization so details like, source, facility, room and any other epidemiological data can be helpful in understanding how your samples related to one another.            |
 
 If you have city or county in your metadata file you will be required to provided country and state information just to ensure sure the mapping is accurate. Admittedly, this code is currently bias for locations in the USA as most of the testing focused on making sure those locations where mapped correctly. Future versions will have added support for a "regions" column for international locations with regions rather than "states".
 
