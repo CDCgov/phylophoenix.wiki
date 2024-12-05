@@ -4,22 +4,22 @@
 
 | PhyloPHoeNIx  | SNVPhyl |
 | ------- | ------- |
-| ![Image 1](https://github.com/user-attachments/assets/a423678e-2d79-425a-ad5c-97992da184e9) | ![Image 2](https://github.com/user-attachments/assets/1c27c8dd-66b0-42cb-9e5f-f45f30305a81) |
+| ![Image 1](https://github.com/user-attachments/assets/7aea0957-28c3-4b4a-9555-5a7294200ba5) | ![Image 2](https://github.com/user-attachments/assets/1c27c8dd-66b0-42cb-9e5f-f45f30305a81) |
 
 
 -------------------------------------------------------------------------------------------------------------------------------------------------------
 
-While this image is neat, lets break down what is actually happening in PhyloPhoenix:
+While these image are neat, lets break down what is actually happening in PhyloPhoenix:
 
 ### Input Prep
-1. Phylophoenix takes in either a directory and makes a samplesheet from it or takes a samplesheet directly as input. This file is used to find the files necessary to run PhyloPhoenix, specifically the reads, Pass/Fail determination and MLST. It also makes a [GRiPHin](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx#run-specific-files) file from these samples. 
-2 (optional). If a metadata file is provided with `--metadata` it will undergo a series of checks to ensure the file and its data is in the format that will work for Microreact. Specifically, dates are checked and if locations (country, state, county and city) are provided this information is used to get a center latitude and longitude for the lowest hierarchical location provided. 
-3 (optional). If `--by_st` is passed then GRiPHin is used to split the samples by their MLST (Primary_MLST column in Griphin) and run them through the exact same process that a set of all the samples goes through.
-4. The samplesheet is rearranged to construct the path to the assemblies created previously by PHoeNIx and confirms they exist and are in the expected format. 
-5. Scaffolds are used to create pairwise comparisons for all the assemblies in the set and the centriod is determined and written to  `<ST>_centroid_info.txt`. 
-6. The sample reads and determined reference are passed to SNVPhyl for SNV Matrix and Tree construction.
+1. Phylophoenix takes in either a directory and makes a samplesheet from it or takes a samplesheet directly as input. This file is used to find the files necessary to run PhyloPhoenix, specifically the reads, Pass/Fail determination and MLST. It also makes a [GRiPHin](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx#run-specific-files) file from these samples.   
+2. (optional) If a metadata file is provided with `--metadata` it will undergo a series of checks to ensure the file and its data is in the format that will work for Microreact. Specifically, dates are checked and if locations (country, state, county and city) are provided this information is used to get a center latitude and longitude for the lowest hierarchical location provided.   
+3. (optional) If `--by_st` is passed then GRiPHin is used to split the samples by their MLST (Primary_MLST column in Griphin) and run them through the exact same process that a set of all the samples goes through.  
+4. The samplesheet is rearranged to construct the path to the assemblies created previously by PHoeNIx and confirms they exist and are in the expected format.   
+5. Scaffolds are used to create pairwise comparisons for all the assemblies in the set and the centriod is determined and written to  `<ST>_centroid_info.txt`.   
+6. The sample reads and determined reference are passed to SNVPhyl for SNV Matrix and Tree construction.  
 
--  If there are >3 samples in a set then centroid picking and tree construction are skipped, but a SNV Matrix will still be created. 
+    -  If there are >3 samples in a set then centroid picking and tree construction are skipped, but a SNV Matrix will still be created.   
  
 ### SNVPhyl Steps (adapted from [SNVPhyl paper](https://www.microbiologyresearch.org/content/journal/mgen/10.1099/mgen.0.000116):
 
