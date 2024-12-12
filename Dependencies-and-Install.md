@@ -26,7 +26,7 @@
     nextflow run cdcgov/phylophoenix -r v1.0.0 -profile <singularity/docker/custom>,test --input $PATH_TO_SAMPLESHEET
     ```
 
-Note that this command clones (downloads) the repo to `~/.nextflow/assets/cdcgov/phoenix`. See [below](https://github.com/cdcent/phylophoenix/wiki/Dependencies-and-Install#install-and-set-up-dependencies) for how to clone and have the software downloaded to a different location. 
+Note that this command clones (downloads) the repo to `~/.nextflow/assets/cdcgov/phoenix`. See [PHoeNIx Wiki](https://github.com/CDCgov/phoenix/wiki/Dependencies-and-Install#run-phoenix) for how to clone and have the software downloaded to a different location. 
 
     > * The pipeline comes with config profiles called `docker` and `singularity` which instruct the pipeline to use the named tool for software management. For example, `-profile test,docker`.
     > * Please check [nf-core/configs](https://github.com/nf-core/configs#documentation) to see if a custom config file to run nf-core pipelines already exists for your Institute. If so, you can simply use `-profile <institute>` in your command. This will enable either `docker` or `singularity` and set the appropriate execution settings for your local compute environment.
