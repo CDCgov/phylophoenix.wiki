@@ -12,7 +12,7 @@
 
    * If you prefer a to use `curl` or `wget` for install see the [Nextflow Documentaiton](https://www.nextflow.io/docs/latest/getstarted.html) 
 
-2. Install [`Docker`](https://docs.docker.com/engine/installation/) or [`Singularity >=3.8.7`](https://www.sylabs.io/guides/3.0/user-guide/) for full pipeline reproducibility. While Docker and Singularity are the most commonly used, Phylophoenix can also be used with [Podman](podman.io) and [Charliecloud](https://hpc.github.io/charliecloud/)
+2. Install [`Docker`](https://docs.docker.com/engine/installation/) or [`Singularity >=3.8.7`](https://www.sylabs.io/guides/3.0/user-guide/) for full pipeline reproducibility. While Docker and Singularity are the most commonly used, Phylophoenix can also be used with [Podman](https://podman.io/) and [Charliecloud](https://hpc.github.io/charliecloud/)
 
 3. (optional) If you installed nextflow via a conda environment activate the nextflow environment with:  
 
