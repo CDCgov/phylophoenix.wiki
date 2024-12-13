@@ -10,18 +10,18 @@ nextflow run cdcgov/phylophoenix -r v1.0.0 --help
 
 ## Input Samplesheet
 
-You will need to create a samplesheet with information about the samples you would like to analyze before running the pipeline. Use the `--input` parameter to specify its location. It must be a comma-separated file (csv) with at least 2 columns and a header row, as shown in the example below. **DO NOT HAVE ANY SPACES IN THIS FILE**. Do make sure the paths are full paths and not relative. For best results use the automated samplesheet creation scripts described in the [automated section below](https://github.com/cdcent/phoenix/wiki/Running-PHoeNIx#samplesheet-creation---automated). 
+You will need to create a samplesheet with information about the samples you would like to analyze before running the pipeline. Use the `--input` parameter to specify its location. It must be a comma-separated file (csv) with at least 2 columns and a header row, as shown in the example below. **DO NOT HAVE ANY SPACES IN THIS FILE**. Do make sure the paths are full paths and not relative. For best results, use the automated samplesheet creation scripts described in the [PHoeNIx Wiki](https://github.com/CDCgov/phoenix/wiki/Running-PHoeNIx#automated-samplesheet-creation). 
 
 ```console
 --input '[path to samplesheet file]'
 ```
 
-The samplesheet can have as many columns as you desire; however, there is a strict requirement for the first 2 columns to match those defined in the table below. When PHoeNIx runs it creates a file `Directory_samplesheet.csv` for all the isolates in that project folder. This file can be used to easily copy and paste portions into a new samplesheet to run samples from different PHoeNIx project folders. 
+The samplesheet can have as many columns as you desire; however, there is a strict requirement for the first 2 columns to match those defined in the table below. When PHoeNIx runs, it creates a file `Directory_samplesheet.csv` for all the isolates in that project folder. This file can be used to easily copy and paste portions into a new samplesheet to run samples from different PHoeNIx project folders. 
 
 A final samplesheet file should look something like the one below.
 
 ```console
-sample,Directory
+sample,directory
 SAMPLE_1,$PATH_TO_PHX_PROJECT/SAMPLE1_FOLDER
 SAMPLE_2,$PATH_TO_PHX_PROJECT/SAMPLE2_FOLDER
 SAMPLE_3,$PATH_TO_PHX_PROJECT/SAMPLE3_FOLDER
@@ -30,13 +30,13 @@ SAMPLE_3,$PATH_TO_PHX_PROJECT/SAMPLE3_FOLDER
 | Column         | Description                                                                                  |
 |----------------|----------------------------------------------------------------------------------------------|
 | `sample`       | Custom sample name. Spaces in sample names are automatically converted to underscores (`_`). |
-| `directory`    | Full path to a directory where sample folder in a phoenix output folder is found.            |
+| `directory`    | Full path to a directory where sample folder in a PHoeNIx output folder is found.            |
 
 An [example samplesheet]() has been provided with the pipeline and can be used for testing. 
 
 ## Metadata Sheet
 
-Currently, PhyloPHoeNIx is set up so its output can be easily imported into Microreact, however, the tree file can also be uploaded into other platforms like [iTol](https://itol.embl.de/). Currently, the metadata file produced from PhyloPHoeNIx is not directly compatible with iTol and will be available in future versions. If you want to include metadata for visualisation in [Microreact](https://microreact.org/) or another program use the `--metadata` parameter to specify its location like:
+Currently, PhyloPHoeNIx is set up so its output can be easily imported into Microreact, however, the tree file can also be uploaded into other platforms like [iTol](https://itol.embl.de/). Currently, the metadata file produced from PhyloPHoeNIx is not directly compatible with iTol and will be available in future versions. If you want to include metadata for visualization in [Microreact](https://microreact.org/) or another program, use the `--metadata` parameter to specify its location like:
 
 ```console
 --metadata '[path to metadata file]'
@@ -44,21 +44,21 @@ Currently, PhyloPHoeNIx is set up so its output can be easily imported into Micr
 
 | Column          | Description                                                                                  |
 |-----------------|----------------------------------------------------------------------------------------------|
-| `sample`        | Custom sample name. ALL samples should be accounted for in the sheet. If some samples have no metadata just have a row for that sample and all the columns blank. |
+| `sample`        | Custom sample name. ALL samples should be accounted for in the sheet. If some samples have no metadata, just have a row for that sample and all the columns blank. |
 | `date`          | Date that will be used for creating a [timeline in Microreact](https://docs.microreact.org/instructions/adding-and-editing-panels/timeline-panel). Format should be mm/dd/yyyy and this will be converted to a form that Microreact likes better (optional). |
-| `country`       | Country of sample origin this will be used to get latitude and longitude for mapping in Microreact (optional).            |
-| `state`         | State of sample origin this will be used to get latitude and longitude for mapping in Microreact (optional).            |
-| `county`        | County of sample origin this will be used to get latitude and longitude for mapping in Microreact (optional).            |
-| `city`          | City of sample origin this will be used to get latitude and longitude for mapping in Microreact (optional).            |
-| `anything_else` | You can have any number of columns named whatever you want. These column values can be used to color isolates during visualization so details like, source, facility, room and any other epidemiological data can be helpful in understanding how your samples related to one another.            |
+| `country`       | Country of sample origin, this will be used to get latitude and longitude for mapping in Microreact (optional).            |
+| `state`         | State of sample origin, this will be used to get latitude and longitude for mapping in Microreact (optional).            |
+| `county`        | County of sample origin, this will be used to get latitude and longitude for mapping in Microreact (optional).            |
+| `city`          | City of sample origin, this will be used to get latitude and longitude for mapping in Microreact (optional).            |
+| `anything_else` | You can have any number of columns named whatever you want. These column values can be used to color isolates during visualization so details like source, facility, room and any other epidemiological data can be helpful in understanding how your samples relate to one another.            |
 
-If you have city or county in your metadata file you will be required to provided country and state information just to ensure sure the mapping is accurate. Admittedly, this code is currently bias for locations in the USA as most of the testing focused on making sure those locations where mapped correctly. Future versions will have added support for a "regions" column for international locations with regions rather than "states".
+If you have city or county in your metadata file, you will be required to provide country and state information just to ensure the mapping is accurate. Admittedly, this code is currently biased for locations in the USA, as most of the testing focused on making sure those locations were mapped correctly. Future versions will have added support for a "regions" column for international locations with regions rather than "states".
 
 # Outputs
 
 ## Output file structure
 
-The project level output (phx_output is the project folder) of PHoeNIx is structured like the following: 
+The project-level output (phylophoenix_output is the project folder) of PhyloPHoeNIx is structured like the following: 
 
 📦phylophoenix_output  
  ┣ 📂\<ST>  
@@ -71,7 +71,7 @@ The project level output (phx_output is the project folder) of PHoeNIx is struct
  ┃ ┃ ┗ 📜\<sample_id>\_mpileup.vcf.gz  
  ┃ ┣ 📜\<ST>\_centroid\_info.txt   
  ┃ ┣ 📜\<ST>\_cleaned\_metadata.tsv   --> upload to Microreact  
- ┃ ┣ 📜\<ST>\_phylogeneticTree.newick  --> upload to Microreact/iTol or another visualisation program  
+ ┃ ┣ 📜\<ST>\_phylogeneticTree.newick  --> upload to Microreact/iTol or another visualization program  
  ┃ ┣ 📜\<ST>\_snvAlignment.phy  
  ┃ ┣ 📜\<ST>\_snvMatrix.tsv  --> upload to Microreact  
  ┃ ┣ 📜\<ST>\_vcf2core.tsv  
@@ -95,14 +95,14 @@ The project level output (phx_output is the project folder) of PHoeNIx is struct
 
 ## Output File Overview
 
-The following are an explanation of the files that are output:
+The following is an explanation of the files that are output:
  
-* [ST](#serotype-specific-files) - this contains all the files produced for this Sequence type, some of which come from output produced from SNVPhyl
+* [ST](#sequence-type-specific-files) - this contains all the files produced for this sequence type, some of which come from output produced from SNVPhyl
   * [Sample_id](#Sample_id) - contains all the files that were created for a particular sample in this sequence type.
 * [Run Specific Files](#run-specific-files) - Files that summarizes output
 * [Pipeline information](#pipeline-information) - Report metrics generated during the workflow execution
 
-### Serotype Specific Files
+### Sequence Type Specific Files
 
 For full documentation of SNVPhyl produced files see [SNVPhyl documentation](https://snvphyl.readthedocs.io/en/latest/user/output/#output). 
 
