@@ -7,7 +7,7 @@
    * Install into conda environment, which will require a version of Anaconda to be installed on your system.
 
        ```console
-       mamba create -n nextflow -c bioconda nextflow=24.04.2  
+       mamba create -n nextflow -c bioconda nextflow=25.04.2  
        ```
 
    * If you prefer a to use `curl` or `wget` for install see the [Nextflow Documentaiton](https://www.nextflow.io/docs/latest/getstarted.html) 
