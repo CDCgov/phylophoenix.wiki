@@ -36,11 +36,13 @@ An [example samplesheet]() has been provided with the pipeline and can be used f
 
 ## Metadata Sheet
 
-Currently, PhyloPHoeNIx is set up so its output can be easily imported into Microreact, however, the tree file can also be uploaded into other platforms like [iTol](https://itol.embl.de/). Currently, the metadata file produced from PhyloPHoeNIx is not directly compatible with iTol and will be available in future versions. If you want to include metadata for visualization in [Microreact](https://microreact.org/) or another program, use the `--metadata` parameter to specify its location like:
+Currently, PhyloPHoeNIx is set up so its output can be easily imported into Microreact, however, the tree file can also be uploaded into other platforms like [iTol](https://itol.embl.de/). Currently, the metadata file (TSV file) produced from PhyloPHoeNIx is not directly compatible with iTol and will be available in future versions. If you want to include metadata for visualization in [Microreact](https://microreact.org/) or another program, use the `--metadata` parameter to specify its location like:
 
 ```console
 --metadata '[path to metadata file]'
 ```
+
+The metadata file should be TSV formatted. 
 
 | Column          | Description                                                                                  |
 |-----------------|----------------------------------------------------------------------------------------------|
