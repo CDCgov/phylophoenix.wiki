@@ -6,7 +6,7 @@ The following are the possible parameters you can pass to PhyloPHoeNIx. You can 
 nextflow run cdcgov/phylophoenix -r v1.0.0 --help
 ```
 
-![image](https://github.com/user-attachments/assets/a78231a1-c5cb-4bc8-8241-3a63831c428a)
+![image](https://github.com/user-attachments/assets/e9323949-95dd-42e3-aa57-c81ea1fc68c4)
 
 ## Input Samplesheet
 
