@@ -23,10 +23,11 @@ If you require assistance, please contact the DHQP Clinical and Environmental Mi
 We highly encourage collaboration and welcome feedback on DHQP’s 🔥🌿🐦🔥 PhyloPHoeNIx pipeline. However, if you choose to fork the code, you are assuming responsibility for that new fork. The DHQP Clinical and Environmental Microbiology Branch does not guarantee the performance or results of any pipelines or scripts that have been forked or copied from this repo.  
 
 Credits: 
-* Jill Hagey [@jvhagey](jvhagey.github.io)
-* Nick Vlachos [@nvlachos](https://github.com/nvlachos)
-* Thao Masters [@masters-thao](https://github.com/masters-thao)
-* Alyssa Kent [@Alyssa-Kent](https://github.com/Alyssa-Kent)
+* Jill V. Hagey, MS, PhD [@jvhagey](jvhagey.github.io)
+* Alyssa Kent, MS, PhD [@Alyssa-Kent](https://github.com/Alyssa-Kent)
+* Thao Masters, PhD [@masters-thao](https://github.com/masters-thao)
+* Anusha Reddy Ginni [@aginnimb](https://github.com/aginnimb)
+* Nick Vlachos, MS [@nvlachos](https://github.com/nvlachos)
 
 At the heart of this pipeline is a program called [SNVPhyl](https://snvphyl.readthedocs.io/en/latest/) written by Aaron Petkau (@apetkau). There are stand-alone versions of SNVPhyl written for [Nextflow](https://github.com/phac-nml/snvphylnfc), [Galaxy](https://github.com/phac-nml/snvphyl-galaxy/), and [WDL](https://github.com/Kincekara/SNVPhyl_Terra). For documentation on SNVPhyl see the following links.
 
