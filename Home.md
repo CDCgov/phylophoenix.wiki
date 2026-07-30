@@ -26,7 +26,7 @@ Credits:
 * Jill V. Hagey, MS, PhD [@jvhagey](jvhagey.github.io)
 * Alyssa Kent, MS, PhD [@Alyssa-Kent](https://github.com/Alyssa-Kent)
 * Thao Masters, PhD [@masters-thao](https://github.com/masters-thao)
-* Anusha Reddy Ginni [@aginnimb](https://github.com/aginnimb)
+* Anusha Reddy Ginni, MS [@aginnimb](https://github.com/aginnimb)
 * Nick Vlachos, MS [@nvlachos](https://github.com/nvlachos)
 
 At the heart of this pipeline is a program called [SNVPhyl](https://snvphyl.readthedocs.io/en/latest/) written by Aaron Petkau (@apetkau). There are stand-alone versions of SNVPhyl written for [Nextflow](https://github.com/phac-nml/snvphylnfc), [Galaxy](https://github.com/phac-nml/snvphyl-galaxy/), and [WDL](https://github.com/Kincekara/SNVPhyl_Terra). For documentation on SNVPhyl see the following links.
