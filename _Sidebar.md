@@ -12,4 +12,9 @@
       * [Metadata Sheet](https://github.com/cdcent/phylophoenix/wiki/Running-PhyloPHoeNIx#metadata-sheet)
     * [Outputs](https://github.com/cdcent/phylophoenix/wiki/Running-PhyloPHoeNIx#outputs)
   * [Visualizing PhyloPHoeNIx Output](https://github.com/CDCgov/phylophoenix/wiki/Visualizing-PhyloPHoeNIx-Output)  
+  * [Running PhyloPHoeNIx on Different Systems](https://github.com/CDCgov/phylophoenix/wiki/Running-PhyloPHoeNIx-on-Different-Systems)
+    * [How do I Adjust CPUs/Memory Usage?](https://github.com/CDCgov/phylophoenix/wiki/Running-PhyloPHoeNIx-on-Different-Systems#how-do-i-adjust-cpusmemory-usage)
+    * [Running PhyloPHoeNIx on HPC](https://github.com/CDCgov/phylophoenix/wiki/Running-PhyloPHoeNIx-on-Different-Systems#configuration-for-running-phylophoenix-on-a-high-performance-computing-hpc-cluster)
+    * [Running PhyloPHoeNIx on Terra](https://github.com/CDCgov/phylophoenix/wiki/Running-PhyloPHoeNIx-on-Different-Systems#running-phylophoenix-v110-on-terra)
+
 
