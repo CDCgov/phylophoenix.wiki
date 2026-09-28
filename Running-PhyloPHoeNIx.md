@@ -5,8 +5,8 @@ The following are the possible parameters you can pass to PhyloPHoeNIx. You can 
 ```console
 nextflow run cdcgov/phylophoenix -r v1.0.0 --help
 ```
+<img width="982" height="829" alt="image" src="https://github.com/user-attachments/assets/b57e5f9d-d813-4e8e-a2d2-ab1a9617ae65" />
 
-![image](https://github.com/user-attachments/assets/e9323949-95dd-42e3-aa57-c81ea1fc68c4)
 
 ## Input Samplesheet
 
